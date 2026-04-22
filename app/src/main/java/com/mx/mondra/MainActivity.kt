@@ -1,9 +1,6 @@
 package com.mx.mondra
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,13 +8,26 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mx.mondra.settings.ThemeMode
+import com.mx.mondra.settings.userPreferencesRepository
+import com.mx.mondra.tuner.ui.SettingsScreen
 import com.mx.mondra.tuner.ui.TunerScreen
 import com.mx.mondra.tuner.ui.TunerViewModel
 import com.mx.mondra.ui.theme.MondraTheme
+import kotlinx.coroutines.launch
+
+sealed class AppScreen {
+    object Tuner : AppScreen()
+    object Settings : AppScreen()
+}
 
 class MainActivity : ComponentActivity() {
 
@@ -37,15 +47,34 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MondraTheme {
-                tunerViewModel = viewModel()
-                val state by tunerViewModel.state.collectAsState()
+            tunerViewModel = viewModel()
+            val themeMode by applicationContext.userPreferencesRepository.themeMode
+                .collectAsStateWithLifecycle(initialValue = ThemeMode.DEFAULT)
+
+            MondraTheme(themeMode = themeMode) {
+                val tunerState by tunerViewModel.state.collectAsStateWithLifecycle()
+                var currentScreen by remember { mutableStateOf<AppScreen>(AppScreen.Tuner) }
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    TunerScreen(
-                        state = state,
-                        onOpenSettings = { openAppSettings() },
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    when (currentScreen) {
+                        is AppScreen.Tuner -> TunerScreen(
+                            state = tunerState,
+                            onOpenSettings = { openAppSettings() },
+                            onNavigateToSettings = { currentScreen = AppScreen.Settings },
+                            hapticEvents = tunerViewModel.hapticEvents,
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                        is AppScreen.Settings -> SettingsScreen(
+                            currentTheme = themeMode,
+                            onThemeSelected = { mode ->
+                                lifecycleScope.launch {
+                                    applicationContext.userPreferencesRepository.setThemeMode(mode)
+                                }
+                            },
+                            onBack = { currentScreen = AppScreen.Tuner },
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                    }
                 }
             }
         }
@@ -53,8 +82,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openAppSettings() {
-        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-            data = Uri.fromParts("package", packageName, null)
+        val intent = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = android.net.Uri.fromParts("package", packageName, null)
         }
         startActivity(intent)
     }

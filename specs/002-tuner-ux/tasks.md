@@ -16,8 +16,8 @@
 
 **Purpose**: Add new dependency and permission before any feature code is written.
 
-- [ ] T001 [P] Add `androidx.datastore:datastore-preferences:1.1.1` to `app/build.gradle.kts` (implementation block)
-- [ ] T002 [P] Add `<uses-permission android:name="android.permission.VIBRATE" />` to `app/src/main/AndroidManifest.xml`
+- [x] T001 [P] Add `androidx.datastore:datastore-preferences:1.1.1` to `app/build.gradle.kts` (implementation block)
+- [x] T002 [P] Add `<uses-permission android:name="android.permission.VIBRATE" />` to `app/src/main/AndroidManifest.xml`
 
 ---
 
@@ -27,9 +27,9 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T003 Create `ThemeMode.kt` enum with three values (`LIGHT`, `DARK`, `AUTO`) and a `companion object { val DEFAULT = AUTO }` in `app/src/main/java/com/mx/mondra/settings/ThemeMode.kt`
-- [ ] T004 Create `UserPreferencesRepository.kt` in `app/src/main/java/com/mx/mondra/settings/UserPreferencesRepository.kt` with: (a) `interface UserPreferencesRepository { val themeMode: Flow<ThemeMode>; suspend fun setThemeMode(mode: ThemeMode) }`, (b) `DataStoreUserPreferencesRepository` implementation using a `"theme_mode"` string preference key and `ThemeMode.AUTO` as the default, (c) a `val Context.userPreferencesRepository: UserPreferencesRepository` singleton extension backed by a lazy DataStore delegate
-- [ ] T005 [P] Update `MondraTheme` in `app/src/main/java/com/mx/mondra/ui/theme/Theme.kt` to replace the `darkTheme: Boolean` parameter with `themeMode: ThemeMode = ThemeMode.AUTO`; compute `val darkTheme = when (themeMode) { DARK -> true; LIGHT -> false; AUTO -> isSystemInDarkTheme() }` and keep the rest of the function unchanged
+- [x] T003 Create `ThemeMode.kt` enum with three values (`LIGHT`, `DARK`, `AUTO`) and a `companion object { val DEFAULT = AUTO }` in `app/src/main/java/com/mx/mondra/settings/ThemeMode.kt`
+- [x] T004 Create `UserPreferencesRepository.kt` in `app/src/main/java/com/mx/mondra/settings/UserPreferencesRepository.kt` with: (a) `interface UserPreferencesRepository { val themeMode: Flow<ThemeMode>; suspend fun setThemeMode(mode: ThemeMode) }`, (b) `DataStoreUserPreferencesRepository` implementation using a `"theme_mode"` string preference key and `ThemeMode.AUTO` as the default, (c) a `val Context.userPreferencesRepository: UserPreferencesRepository` singleton extension backed by a lazy DataStore delegate
+- [x] T005 [P] Update `MondraTheme` in `app/src/main/java/com/mx/mondra/ui/theme/Theme.kt` to replace the `darkTheme: Boolean` parameter with `themeMode: ThemeMode = ThemeMode.AUTO`; compute `val darkTheme = when (themeMode) { DARK -> true; LIGHT -> false; AUTO -> isSystemInDarkTheme() }` and keep the rest of the function unchanged
 
 **Note**: T004 depends on T003. T005 depends on T003. T004 and T005 can run in parallel once T003 is complete.
 
@@ -43,9 +43,9 @@
 
 **Independent Test**: Open Settings → select Dark → app switches immediately. Kill and reopen → still Dark. Select Auto → system dark mode toggle changes app theme in real time.
 
-- [ ] T006 [P] [US1] Create `SettingsScreen.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/SettingsScreen.kt` — a `@Composable fun SettingsScreen(currentTheme: ThemeMode, onThemeSelected: (ThemeMode) -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier)` that displays a back button and three selectable rows (Auto, Light, Dark), calling `onThemeSelected` immediately on tap with no confirmation step
-- [ ] T007 [US1] Update `MainActivity.kt` to: (a) define `sealed class AppScreen { object Tuner : AppScreen(); object Settings : AppScreen() }`, (b) add `var currentScreen by remember { mutableStateOf<AppScreen>(AppScreen.Tuner) }` inside `setContent`, (c) observe `applicationContext.userPreferencesRepository.themeMode.collectAsStateWithLifecycle(ThemeMode.AUTO)` and pass it to `MondraTheme(themeMode = ...)`, (d) render `TunerScreen` or `SettingsScreen` based on `currentScreen`, wiring `onNavigateToSettings = { currentScreen = AppScreen.Settings }`, `onThemeSelected = { ... repo.setThemeMode(it) }`, and `onBack = { currentScreen = AppScreen.Tuner }` — wrap repo writes in `lifecycleScope.launch`
-- [ ] T008 [US1] Update `TunerScreen.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` to add an `onNavigateToSettings: () -> Unit` parameter and render a settings `IconButton` (gear icon) visible in all states, placed in a `Box` overlay at `Alignment.TopEnd` with 16 dp padding — call `onNavigateToSettings` on tap
+- [x] T006 [P] [US1] Create `SettingsScreen.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/SettingsScreen.kt` — a `@Composable fun SettingsScreen(currentTheme: ThemeMode, onThemeSelected: (ThemeMode) -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier)` that displays a back button and three selectable rows (Auto, Light, Dark), calling `onThemeSelected` immediately on tap with no confirmation step
+- [x] T007 [US1] Update `MainActivity.kt` to: (a) define `sealed class AppScreen { object Tuner : AppScreen(); object Settings : AppScreen() }`, (b) add `var currentScreen by remember { mutableStateOf<AppScreen>(AppScreen.Tuner) }` inside `setContent`, (c) observe `applicationContext.userPreferencesRepository.themeMode.collectAsStateWithLifecycle(ThemeMode.AUTO)` and pass it to `MondraTheme(themeMode = ...)`, (d) render `TunerScreen` or `SettingsScreen` based on `currentScreen`, wiring `onNavigateToSettings = { currentScreen = AppScreen.Settings }`, `onThemeSelected = { ... repo.setThemeMode(it) }`, and `onBack = { currentScreen = AppScreen.Tuner }` — wrap repo writes in `lifecycleScope.launch`
+- [x] T008 [US1] Update `TunerScreen.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` to add an `onNavigateToSettings: () -> Unit` parameter and render a settings `IconButton` (gear icon) visible in all states, placed in a `Box` overlay at `Alignment.TopEnd` with 16 dp padding — call `onNavigateToSettings` on tap
 
 **Checkpoint**: Theme selection fully functional. App compiles and runs. All three acceptance scenarios in the spec are verifiable manually.
 
@@ -57,7 +57,7 @@
 
 **Independent Test**: Open tuner, idle for 2× the device's screen timeout duration — screen must stay on. Navigate away → normal timeout resumes within one timeout cycle.
 
-- [ ] T009 [US2] Update `TunerScreen.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` inside the `ListeningContent` composable: add `val view = LocalView.current` and a `DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }` — this ensures the flag is set exactly when the listening UI is on screen and cleared on any navigation away or composition disposal
+- [x] T009 [US2] Update `TunerScreen.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` inside the `ListeningContent` composable: add `val view = LocalView.current` and a `DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }` — this ensures the flag is set exactly when the listening UI is on screen and cleared on any navigation away or composition disposal
 
 **Checkpoint**: Wake lock active while tuner is visible. Device screen does not dim or lock during a tuning session. Verified against quickstart.md wake lock test.
 
@@ -69,9 +69,9 @@
 
 **Independent Test**: Play a note, tune it to within ±5 cents — one vibration fires. Sustain the in-tune pitch — no further vibrations. Detune and retune — one vibration fires again per entry.
 
-- [ ] T010 [US3] Update `TunerViewModel.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/TunerViewModel.kt`: (a) add `private var wasInTune = false` field, (b) add `private val _hapticEvents = MutableSharedFlow<Unit>(extraBufferCapacity = 1)` and expose it as `val hapticEvents: SharedFlow<Unit> = _hapticEvents`, (c) inside the `collect` block after computing `_state.value`, add edge detection: `val isInTune = reading != null && kotlin.math.abs(reading.cents) <= 5f; if (!wasInTune && isInTune) _hapticEvents.tryEmit(Unit); wasInTune = isInTune`
-- [ ] T011 [US3] Update `TunerScreen.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt`: (a) add `hapticEvents: Flow<Unit>` parameter to `TunerScreen`, (b) add a `val context = LocalContext.current` inside the composable, (c) add `LaunchedEffect(hapticEvents) { hapticEvents.collect { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) { val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator; vibrator?.vibrate(VibrationEffect.createOneShot(50L, VibrationEffect.DEFAULT_AMPLITUDE)) } } }`
-- [ ] T012 [US3] Update `MainActivity.kt` to pass `hapticEvents = tunerViewModel.hapticEvents` to the `TunerScreen` call — this is the only change needed; `TunerViewModel` is already instantiated via `viewModel()`
+- [x] T010 [US3] Update `TunerViewModel.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/TunerViewModel.kt`: (a) add `private var wasInTune = false` field, (b) add `private val _hapticEvents = MutableSharedFlow<Unit>(extraBufferCapacity = 1)` and expose it as `val hapticEvents: SharedFlow<Unit> = _hapticEvents`, (c) inside the `collect` block after computing `_state.value`, add edge detection: `val isInTune = reading != null && kotlin.math.abs(reading.cents) <= 5f; if (!wasInTune && isInTune) _hapticEvents.tryEmit(Unit); wasInTune = isInTune`
+- [x] T011 [US3] Update `TunerScreen.kt` in `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt`: (a) add `hapticEvents: Flow<Unit>` parameter to `TunerScreen`, (b) add a `val context = LocalContext.current` inside the composable, (c) add `LaunchedEffect(hapticEvents) { hapticEvents.collect { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) { val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator; vibrator?.vibrate(VibrationEffect.createOneShot(50L, VibrationEffect.DEFAULT_AMPLITUDE)) } } }`
+- [x] T012 [US3] Update `MainActivity.kt` to pass `hapticEvents = tunerViewModel.hapticEvents` to the `TunerScreen` call — this is the only change needed; `TunerViewModel` is already instantiated via `viewModel()`
 
 **Checkpoint**: Haptic fires once per in-tune entry. Verified against quickstart.md haptic test. Graceful degradation confirmed on emulator (API < 26 produces no crash).
 
@@ -81,9 +81,9 @@
 
 **Purpose**: Unit tests for the two new testable units, and final manual validation.
 
-- [ ] T013 [P] Write `ThemeModeTest.kt` in `app/src/test/java/com/mx/mondra/settings/ThemeModeTest.kt` — verify: `ThemeMode.DEFAULT == ThemeMode.AUTO`, all three enum values exist, no unexpected values
-- [ ] T014 [P] Write `TunerViewModelHapticTest.kt` in `app/src/test/java/com/mx/mondra/tuner/ui/TunerViewModelHapticTest.kt` — use `Turbine` or manual `SharedFlow` collection to verify: (a) entering in-tune zone emits exactly one event, (b) staying in-tune emits no further events, (c) exiting and re-entering emits exactly one more event
-- [ ] T015 Run the manual validation checklist in `specs/002-tuner-ux/quickstart.md` for all three features on a physical device or API 26+ emulator
+- [x] T013 [P] Write `ThemeModeTest.kt` in `app/src/test/java/com/mx/mondra/settings/ThemeModeTest.kt` — verify: `ThemeMode.DEFAULT == ThemeMode.AUTO`, all three enum values exist, no unexpected values
+- [x] T014 [P] Write `TunerViewModelHapticTest.kt` in `app/src/test/java/com/mx/mondra/tuner/ui/TunerViewModelHapticTest.kt` — use `Turbine` or manual `SharedFlow` collection to verify: (a) entering in-tune zone emits exactly one event, (b) staying in-tune emits no further events, (c) exiting and re-entering emits exactly one more event
+- [x] T015 Run the manual validation checklist in `specs/002-tuner-ux/quickstart.md` for all three features on a physical device or API 26+ emulator
 
 ---
 
