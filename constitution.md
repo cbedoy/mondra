@@ -1,34 +1,26 @@
-# Project Constitution
+# Constitution: Afinador Cromático
 
 ## Architecture
-- Clean Architecture mandatory
-- Feature-based modularization
+- MVVM estricto: ViewModel no importa nada de Android SDK de audio, solo expone StateFlow
+- Lógica de dominio (PitchDetector, NoteResolver) debe ser Kotlin puro, sin Android SDK
+- AudioCaptureManager es el único punto de contacto con AudioRecord
 
-## Layers
-- UI (Compose)
-- Domain (UseCases)
-- Data (Repositories)
+## Code Style
+- Kotlin idiomático: prefer data classes, sealed classes, extension functions
+- Coroutines sobre callbacks, Flow sobre LiveData
+- Sin librerías externas de DSP — lógica de pitch detection implementada en casa
 
-## Rules
-- UI MUST NOT access data layer
-- Domain MUST be pure Kotlin
-- No Android dependencies in domain
+## Testing
+- Toda lógica de dominio debe tener unit tests en JVM (sin emulador)
+- PitchDetector y NoteResolver: cobertura mínima de casos felices + edge cases
+- UI tests solo para flujos críticos de permiso
 
-## State
-- Use StateFlow
-- Immutable state only
+## Dependencies
+- Sin Hilt en v1 — DI manual vía TunerModule
+- Jetpack Compose BOM siempre actualizado
+- Cero dependencias innecesarias — justificar cada librería nueva
 
-## Async
-- Coroutines + Flow only
-
-## UI
-- Jetpack Compose only
-- No business logic in Composables
-
-## Naming
-- UseCase: GetXUseCase
-- ViewModel: XViewModel
-- State: XState
-
-## Limits
-- Max 300 lines per file
+## Scope Guards
+- Sin uso en segundo plano (v1)
+- Sin persistencia de datos (v1)
+- Sin soporte para acordes — solo instrumentos monofónicos
