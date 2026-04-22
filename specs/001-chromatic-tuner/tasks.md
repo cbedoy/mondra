@@ -16,9 +16,9 @@
 
 **Purpose**: Preparar el proyecto con dependencias y permisos necesarios antes de cualquier implementación.
 
-- [ ] T001 Agregar dependencias de ViewModel, Lifecycle y Coroutines en `app/build.gradle.kts`
-- [ ] T002 Agregar permiso `RECORD_AUDIO` en `app/src/main/AndroidManifest.xml`
-- [ ] T003 [P] Crear estructura de paquetes bajo `app/src/main/java/com/mx/mondra/tuner/` (domain/, audio/, ui/, di/)
+- [x] T001 Agregar dependencias de ViewModel, Lifecycle y Coroutines en `app/build.gradle.kts`
+- [x] T002 Agregar permiso `RECORD_AUDIO` en `app/src/main/AndroidManifest.xml`
+- [x] T003 [P] Crear estructura de paquetes bajo `app/src/main/java/com/mx/mondra/tuner/` (domain/, audio/, ui/, di/)
 
 ---
 
@@ -28,7 +28,7 @@
 
 **⚠️ CRÍTICO**: Ninguna user story puede comenzar hasta completar esta fase.
 
-- [ ] T004 Crear data classes `PitchReading` y sealed class `TunerState` en `app/src/main/java/com/mx/mondra/tuner/domain/TunerModels.kt`
+- [x] T004 Crear data classes `PitchReading` y sealed class `TunerState` en `app/src/main/java/com/mx/mondra/tuner/domain/TunerModels.kt`
 
 **Checkpoint**: Modelos listos — las user stories pueden comenzar.
 
@@ -42,16 +42,16 @@
 
 ### Tests de dominio para US1
 
-- [ ] T005 [P] [US1] Escribir tests unitarios para `PitchDetector` en `app/src/test/java/com/mx/mondra/tuner/domain/PitchDetectorTest.kt`
-- [ ] T006 [P] [US1] Escribir tests unitarios para `NoteResolver` en `app/src/test/java/com/mx/mondra/tuner/domain/NoteResolverTest.kt`
+- [x] T005 [P] [US1] Escribir tests unitarios para `PitchDetector` en `app/src/test/java/com/mx/mondra/tuner/domain/PitchDetectorTest.kt`
+- [x] T006 [P] [US1] Escribir tests unitarios para `NoteResolver` en `app/src/test/java/com/mx/mondra/tuner/domain/NoteResolverTest.kt`
 
 ### Implementación de US1
 
-- [ ] T007 [P] [US1] Implementar algoritmo YIN en `app/src/main/java/com/mx/mondra/tuner/domain/PitchDetector.kt` (depende de T004)
-- [ ] T008 [P] [US1] Implementar cálculo de nota y cents en `app/src/main/java/com/mx/mondra/tuner/domain/NoteResolver.kt` (depende de T004)
-- [ ] T009 [US1] Implementar `AudioCaptureManager` con `AudioRecord` y `Flow<ShortArray>` en `app/src/main/java/com/mx/mondra/tuner/audio/AudioCaptureManager.kt` (depende de T007, T008)
-- [ ] T010 [US1] Implementar `TunerViewModel` conectando pipeline de audio con `StateFlow<TunerState>` en `app/src/main/java/com/mx/mondra/tuner/ui/TunerViewModel.kt` (depende de T009)
-- [ ] T011 [US1] Implementar `TunerScreen` composable mostrando nombre de nota, Hz y cents como texto en `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` (depende de T010)
+- [x] T007 [P] [US1] Implementar algoritmo YIN en `app/src/main/java/com/mx/mondra/tuner/domain/PitchDetector.kt` (depende de T004)
+- [x] T008 [P] [US1] Implementar cálculo de nota y cents en `app/src/main/java/com/mx/mondra/tuner/domain/NoteResolver.kt` (depende de T004)
+- [x] T009 [US1] Implementar `AudioCaptureManager` con `AudioRecord` y `Flow<ShortArray>` en `app/src/main/java/com/mx/mondra/tuner/audio/AudioCaptureManager.kt` (depende de T007, T008)
+- [x] T010 [US1] Implementar `TunerViewModel` conectando pipeline de audio con `StateFlow<TunerState>` en `app/src/main/java/com/mx/mondra/tuner/ui/TunerViewModel.kt` (depende de T009)
+- [x] T011 [US1] Implementar `TunerScreen` composable mostrando nombre de nota, Hz y cents como texto en `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` (depende de T010)
 
 **Checkpoint**: US1 funcional — tocar una nota muestra datos de afinación en pantalla.
 
@@ -65,8 +65,8 @@
 
 ### Implementación de US2
 
-- [ ] T012 [P] [US2] Implementar `TunerNeedle` composable con `Canvas` y `Animatable<Float>` en `app/src/main/java/com/mx/mondra/tuner/ui/TunerNeedle.kt` (depende de T004)
-- [ ] T013 [US2] Integrar `TunerNeedle` dentro de `TunerScreen` reemplazando o complementando el display de cents en `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` (depende de T011, T012)
+- [x] T012 [P] [US2] Implementar `TunerNeedle` composable con `Canvas` y `Animatable<Float>` en `app/src/main/java/com/mx/mondra/tuner/ui/TunerNeedle.kt` (depende de T004)
+- [x] T013 [US2] Integrar `TunerNeedle` dentro de `TunerScreen` reemplazando o complementando el display de cents en `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` (depende de T011, T012)
 
 **Checkpoint**: US2 funcional — aguja animada visible con color según desviación.
 
@@ -80,8 +80,8 @@
 
 ### Implementación de US3
 
-- [ ] T014 [US3] Implementar solicitud de permiso `RECORD_AUDIO` con `ActivityResultContracts.RequestPermission` en `app/src/main/java/com/mx/mondra/MainActivity.kt` (depende de T011)
-- [ ] T015 [US3] Agregar renderizado de estados `NoPermission` y `Error` a `TunerScreen` con botón de enlace a `Settings.ACTION_APPLICATION_DETAILS_SETTINGS` en `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` (depende de T014)
+- [x] T014 [US3] Implementar solicitud de permiso `RECORD_AUDIO` con `ActivityResultContracts.RequestPermission` en `app/src/main/java/com/mx/mondra/MainActivity.kt` (depende de T011)
+- [x] T015 [US3] Agregar renderizado de estados `NoPermission` y `Error` a `TunerScreen` con botón de enlace a `Settings.ACTION_APPLICATION_DETAILS_SETTINGS` en `app/src/main/java/com/mx/mondra/tuner/ui/TunerScreen.kt` (depende de T014)
 
 **Checkpoint**: US3 funcional — flujo completo de permisos desde instalación limpia.
 
@@ -91,8 +91,8 @@
 
 **Purpose**: DI, validación final y limpieza.
 
-- [ ] T016 [P] Crear fábrica manual `TunerModule` para instanciar `AudioCaptureManager` y `TunerViewModel` en `app/src/main/java/com/mx/mondra/tuner/di/TunerModule.kt`
-- [ ] T017 Ejecutar `./gradlew test` y verificar que todos los tests unitarios pasan
+- [x] T016 [P] Crear fábrica manual `TunerModule` para instanciar `AudioCaptureManager` y `TunerViewModel` en `app/src/main/java/com/mx/mondra/tuner/di/TunerModule.kt`
+- [x] T017 Ejecutar `./gradlew test` y verificar que todos los tests unitarios pasan
 - [ ] T018 Ejecutar `./gradlew installDebug` y validar los escenarios del `quickstart.md` manualmente
 
 ---
